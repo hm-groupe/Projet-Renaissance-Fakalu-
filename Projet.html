@@ -1,0 +1,231 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RENAISSANCE - ARCHITECTE MBANGAZA</title>
+    <style>
+        :root {
+            --bg: #020617;
+            --card: #0f172a;
+            --accent: #f59e0b;
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(245, 158, 11, 0.2);
+            --glow: 0 0 20px rgba(245, 158, 11, 0.3);
+            --success: #10b981;
+            --sidebar-w: 280px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', sans-serif; }
+        body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        /* MENU LATÉRAL PRO */
+        #sidebar { position: fixed; right: calc(-1 * var(--sidebar-w)); top: 0; width: var(--sidebar-w); height: 100%; background: #000; z-index: 2000; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); border-left: 1px solid var(--border); padding: 60px 20px; }
+        #sidebar.open { right: 0; box-shadow: -15px 0 40px rgba(0,0,0,0.9); }
+        .side-item { padding: 18px; color: var(--text-dim); cursor: pointer; border-bottom: 1px solid #111; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .side-item:hover { color: var(--accent); background: rgba(245, 158, 11, 0.05); }
+
+        /* TOP BAR */
+        .top-bar { background: #000; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1500; }
+        .menu-trigger { cursor: pointer; color: var(--accent); font-size: 24px; padding: 5px; }
+
+        /* NAVIGATION */
+        nav { display: flex; background: var(--card); border-bottom: 1px solid var(--border); }
+        nav button { flex: 1; padding: 20px 5px; background: none; border: none; color: var(--text-dim); font-weight: 800; font-size: 10px; text-transform: uppercase; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.3s; }
+        nav button.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(245, 158, 11, 0.05); }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; min-height: 80vh; }
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.4s ease-out; }
+
+        /* BLOCS DOCTRINES & PHASES */
+        .chapter { background: var(--card); border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); overflow: hidden; }
+        .chapter-header { padding: 18px; cursor: pointer; display: flex; justify-content: space-between; color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: 0.5px; }
+        .chapter-body { padding: 20px; display: none; border-top: 1px solid var(--border); background: rgba(0,0,0,0.25); font-size: 14px; line-height: 1.7; color: #cbd5e1; text-align: justify; }
+        .chapter.open .chapter-body { display: block; }
+
+        /* MICHAEL MBANGAZA AI - MODE PRO */
+        .ia-container { height: 70vh; display: flex; flex-direction: column; background: #050a18; border-radius: 24px; border: 1px solid var(--border); overflow: hidden; box-shadow: var(--glow); }
+        #chat-flow { flex: 1; overflow-y: auto; padding: 25px; display: flex; flex-direction: column; gap: 20px; }
+        .bubble { max-width: 85%; padding: 16px 20px; border-radius: 20px; font-size: 14px; line-height: 1.6; position: relative; }
+        .ai { align-self: flex-start; background: rgba(30, 41, 59, 0.5); border: 1px solid #1e293b; color: #e2e8f0; border-bottom-left-radius: 4px; }
+        .user { align-self: flex-end; background: #f59e0b; color: #000; font-weight: 700; border-bottom-right-radius: 4px; }
+
+        .ia-input-area { background: #000; padding: 20px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 15px; }
+        .btn-plus { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #334155; background: none; color: var(--text-dim); font-size: 20px; cursor: pointer; }
+        .ia-input-wrapper { flex: 1; background: #1e293b; border-radius: 30px; display: flex; align-items: center; padding: 5px 20px; border: 1px solid transparent; }
+        .ia-input-wrapper:focus-within { border-color: var(--accent); }
+        .ia-input-wrapper input { flex: 1; background: none; border: none; color: #fff; padding: 12px; outline: none; font-size: 14px; }
+        .btn-send { background: var(--accent); color: #000; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 900; font-size: 12px; cursor: pointer; text-transform: uppercase; }
+
+        /* FOOTER CENTRÉ */
+        footer { padding: 60px 20px; text-align: center; border-top: 1px solid var(--border); background: #000; margin-top: 40px; }
+        .footer-content { max-width: 600px; margin: 0 auto; }
+        .footer-label { color: var(--accent); font-size: 10px; font-weight: 900; letter-spacing: 5px; margin-bottom: 10px; display: block; }
+        .footer-name { font-size: 24px; font-weight: 200; letter-spacing: 2px; margin-bottom: 20px; }
+        .footer-grid { display: flex; justify-content: center; gap: 30px; font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+        .footer-grid b { color: var(--text); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <div class="side-item" onclick="toggleSidebar()">✖ FERMER LE SYSTÈME</div>
+    <div class="side-item" onclick="showTab(2)">📊 TABLEAU DE BORD</div>
+    <div class="side-item" onclick="alert('Module de sécurité actif')">🛡️ PROTECTION FAKALU</div>
+    <div class="side-item" onclick="alert('Synchronisation Michael IA...')">📡 LIRE LES LOGS</div>
+    <div class="side-item" style="color:var(--accent); margin-top: 30px;" onclick="location.reload()">🔄 RECHARGER L'INTERFACE</div>
+</div>
+
+<div class="top-bar">
+    <div style="font-weight: 900; font-size: 12px; color: var(--accent);">RENAISSANCE VF1.3</div>
+    <div id="clock-top" style="font-size: 12px; font-weight: 500;">00:00:00</div>
+    <div class="menu-trigger" onclick="toggleSidebar()">☰</div>
+</div>
+
+<nav>
+    <button class="active" onclick="showTab(0)">📜 MA DOCTRINE</button>
+    <button onclick="showTab(1)">📅 LES 5 PHASES</button>
+    <button onclick="showTab(2)">🧮 GESTION PRO</button>
+    <button onclick="showTab(3)">🤖 MICHAEL AI</button>
+</nav>
+
+<div class="container">
+
+    <div class="section active" id="sec0">
+        <div class="chapter open"><div class="chapter-header" onclick="toggleCap(this)">1. SOUVERAINETÉ TECHNIQUE <span>▼</span></div><div class="chapter-body">Ma doctrine impose que l'Architecte soit l'unique maître d'œuvre. Aucun flux n'échappe à l'audit numérique pour sécuriser le projet.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">2. RIGUEUR HORAIRE 07H30 <span>▼</span></div><div class="chapter-body">La ponctualité est la première forme de profit. Tout retard à l'ouverture fragilise la capture du flux premium matinal.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">3. PROTECTION DU PATRIMOINE <span>▼</span></div><div class="chapter-body">Le capital est sacré. Ma doctrine prévoit une traçabilité totale pour éradiquer mathématiquement toute forme de fuite.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">4. LE FILTRE SOCIAL PAR LE PRIX <span>▼</span></div><div class="chapter-body">Le tarif sélectionne l'audience. Nous privilégions la qualité et la fidélité pour bâtir une réputation de prestige.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">5. INGÉNIERIE VIP <span>▼</span></div><div class="chapter-body">Le segment VIP n'est pas une option, c'est le moteur de la haute rentabilité et du financement de l'excellence.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">6. PLAFOND DE SÉCURITÉ (35K) <span>▼</span></div><div class="chapter-body">La dépendance est strictement capée. Au-delà de 35.000 FC, la valeur revient de droit au compte central FAKALU.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">7. AUDIT PERMANENT MICHAEL IA <span>▼</span></div><div class="chapter-body">L'intelligence artificielle veille sur chaque franc. La transparence est l'outil premier de la confiance.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">8. SALAIRE DE DIGNITÉ <span>▼</span></div><div class="chapter-body">Un prestataire bien rémunéré est un partenaire de croissance. La paix sociale assure la pérennité du site.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">9. RÉSERVE D'EXPANSION <span>▼</span></div><div class="chapter-body">La duplication vers le Site n°2 est inscrite dans l'ADN du projet. Chaque bénéfice nourrit l'expansion future.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">10. ÉTHIQUE ET IMAGE DE MARQUE <span>▼</span></div><div class="chapter-body">Le luxe est une discipline. La propreté et le professionnalisme sont nos signatures indélébiles.</div></div>
+    </div>
+
+    <div class="section" id="sec1">
+        <div class="chapter open"><div class="chapter-header" onclick="toggleCap(this)">PHASE 1 : AMORÇAGE & DISCIPLINE 🔓</div><div class="chapter-body">Installation des bases. Tarif 3000 FC. Architecte 10%. Phase de test de la rigueur opérationnelle.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">PHASE 2 : RENTABILITÉ & ÉLÉVATION 🔓</div><div class="chapter-body">Passage à 3500 FC. Premier plafond de dépendance actif. Analyse de la fidélité client par Michael IA.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">PHASE 3 : SATURATION 🔓</div><div class="chapter-body">Optimisation des flux à 800 têtes. Maximisation du rendement par mètre carré.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">PHASE 4 : MUTATION VIP 🔓</div><div class="chapter-body">Lancement du luxe à 5000 FC. Capture de la haute valeur. Changement de standing financier.</div></div>
+        <div class="chapter"><div class="chapter-header" onclick="toggleCap(this)">PHASE 5 : PLÉNITUDE & DUPLICATION 🔓</div><div class="chapter-body">Stabilité à 1000 têtes. Le modèle Renaissance devient autonome pour engendrer le Site n°2.</div></div>
+    </div>
+
+    <div class="section" id="sec2">
+        <div style="background:var(--card); padding:25px; border-radius:20px; border:1px solid var(--border);">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:25px;">
+                <div><label style="font-size:10px; color:var(--accent); letter-spacing:1px;">STANDARD (3500 FC)</label>
+                    <input type="number" id="std-t" value="700" style="width:100%; padding:12px; background:#000; border:1px solid #334155; color:#fff; border-radius:8px; margin-top:5px;" oninput="calculate()"></div>
+                <div><label style="font-size:10px; color:var(--accent); letter-spacing:1px;">VIP (5000 FC)</label>
+                    <input type="number" id="vip-t" value="500" style="width:100%; padding:12px; background:#000; border:1px solid #334155; color:#fff; border-radius:8px; margin-top:5px;" oninput="calculate()"></div>
+            </div>
+            <div id="res-display" style="font-size:14px; line-height:2.2;">
+                <div style="display:flex; justify-content:space-between;"><span>CA GLOBAL MENSUEL :</span><b id="res-ca">0 FC</b></div>
+                <div style="display:flex; justify-content:space-between; color:var(--accent);"><span>PART ARCHITECTE (10%) :</span><b id="res-arch">0 FC</b></div>
+                <div style="display:flex; justify-content:space-between; color:#fbbf24;"><span>DÉPENDANCE (CAP 35K/J) :</span><b id="res-dep">0 FC</b></div>
+                <hr style="border:0; border-top:1px solid #1e293b; margin:15px 0;">
+                <div style="display:flex; justify-content:space-between; font-size:20px; color:var(--success); font-weight:900;"><span>NET FAKALU :</span><b id="res-net">0 FC</b></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="sec3">
+        <div class="ia-container">
+            <div id="chat-flow">
+                <div class="bubble ai">Architecte <b>Mickael Mbanga</b>, Michael IA est à votre service. Les 10 doctrines sont intégrées. Les 5 phases sont déverrouillées. Prêt pour l'audit.</div>
+            </div>
+            <div class="ia-input-area">
+                <button class="btn-plus" onclick="alert('Module de fichier bientôt disponible')">＋</button>
+                <div class="ia-input-wrapper">
+                    <input type="text" id="ia-in" placeholder="Envoyer une directive..." onkeydown="if(event.key==='Enter') sendIA()">
+                    <button style="background:none; border:none; cursor:pointer;">🎙️</button>
+                </div>
+                <button class="btn-send" onclick="sendIA()">ENVOYER</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <span class="footer-label">ARCHITECTE SYSTÈME</span>
+        <h2 class="footer-name">MICKAEL MBANGAZA</h2>
+        <div class="footer-grid">
+            <div>PROJET : <b>RENAISSANCE</b></div>
+            <div>GROUPE : <b>HUGOR MBANGAZA</b></div>
+            <div>UNITÉ : <b>FAKALU N°1</b></div>
+        </div>
+        <p style="margin-top:30px; font-size:8px; opacity:0.3; letter-spacing:3px;">SOUVERAINETÉ ET RIGUEUR NUMÉRIQUE © 2026</p>
+    </div>
+</footer>
+
+<script>
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+    
+    function showTab(n) {
+        document.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === n));
+        document.querySelectorAll('nav button').forEach((b, i) => b.classList.toggle('active', i === n));
+        document.getElementById('sidebar').classList.remove('open');
+        if(n===2) calculate();
+    }
+
+    function toggleCap(el) { el.parentElement.classList.toggle('open'); }
+
+    function calculate() {
+        const fmt = (n) => new Intl.NumberFormat('fr-CD').format(Math.round(n)) + ' FC';
+        const ca = (Number(document.getElementById('std-t').value)*3500) + (Number(document.getElementById('vip-t').value)*5000);
+        
+        const salaires = ca * 0.40;
+        const arch = ca * 0.10; // Part Architecte 10%
+        
+        const jours = 26;
+        const depTheoMois = ca * 0.20;
+        const depTheoJour = depTheoMois / jours;
+        const depRealJour = Math.min(depTheoJour, 35000);
+        const depRealMois = depRealJour * jours;
+
+        const net = ca - salaires - arch - depRealMois;
+
+        document.getElementById('res-ca').innerText = fmt(ca);
+        document.getElementById('res-arch').innerText = fmt(arch);
+        document.getElementById('res-dep').innerText = fmt(depRealMois);
+        document.getElementById('res-net').innerText = fmt(net);
+    }
+
+    function sendIA() {
+        const i = document.getElementById('ia-in'), f = document.getElementById('chat-flow');
+        if(!i.value) return;
+        f.innerHTML += `<div class="bubble user">${i.value}</div>`;
+        const text = i.value; i.value = "";
+        setTimeout(() => {
+            f.innerHTML += `<div class="bubble ai">Analyse confirmée, Architecte. Le plafond de 35 000 FC est maintenu. La part Architecte est verrouillée à 10%.</div>`;
+            f.scrollTop = f.scrollHeight;
+        }, 700);
+    }
+
+    setInterval(() => {
+        document.getElementById('clock-top').innerText = new Date().toLocaleTimeString('fr-FR');
+    }, 1000);
+
+    window.onload = calculate;
+</script>
+</body>
+</html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
